@@ -22,6 +22,7 @@ Cleaning and analysis of a survey dataset on secondary school students' maths pe
 ```bash
 pip install pandas
 python clean_data.py
+python regression.py
 ```
 
 The script prints the duplicate count and the final shape, and saves the cleaned data to `student-mat-clean.csv`.
