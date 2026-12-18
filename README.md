@@ -17,12 +17,24 @@ Cleaning and analysis of a survey dataset on secondary school students' maths pe
 - **Cleaning:** No rows needed to be dropped for missing final grades (G3), and no duplicate rows were found. The original data was left unchanged, and the cleaned version was saved as a separate file.
 - **Limitations:** The data covers one subject (mathematics) at two schools, so the findings may not generalise. The survey answers are self-reported, which can be affected by memory errors and social desirability bias.
 
+## Results
+
+A multiple linear regression predicted final grade (G3) from weekly study time, past class failures, and absences (n = 395).
+
+- **Past failures** was the only clear predictor. Each additional past failure was associated with about 2.2 fewer points on the final grade (p < 0.001), holding the other variables constant.
+- **Study time** was associated with a 0.22-point increase per step on the 1 to 4 study-time scale, but this was not statistically significant (p = 0.41).
+- **Absences** showed a small positive association (0.03 points per absence), also not significant (p = 0.21).
+
+The model explains about 13% of the variation in final grades (R² = 0.135). Final grades are strongly related to earlier-period grades (G1 and G2), which are excluded here to focus on behavioural factors.
+
+**Caveats:** These are associations, not causes. The residuals are not normally distributed (skew of -0.70), so the p-values should be treated as approximate. The survey measures are self-reported.
+
 ## Running the Script
 
 ```bash
-pip install pandas
+pip install pandas statsmodels
 python clean_data.py
 python regression.py
 ```
 
-The script prints the duplicate count and the final shape, and saves the cleaned data to `student-mat-clean.csv`.
+`clean_data.py` prints the duplicate count and the final shape, and saves the cleaned data to `student-mat-clean.csv`. `regression.py` prints the model summary (coefficients, p-values, R²) to the console.
